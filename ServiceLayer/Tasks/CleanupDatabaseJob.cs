@@ -14,10 +14,14 @@ namespace Organisation.ServiceLayer
             log.Info("Executing Cleanup Database Job");
 
             var orgUnitDao = new OrgUnitDao();
+            long ouCount = orgUnitDao.CleanupCount();
             orgUnitDao.Cleanup();
 
             var userDao = new UserDao();
+            long userCount = userDao.CleanupCount();
             userDao.Cleanup();
+
+            new EmailService().Send(ouCount, userCount);
 
             log.Info("Finished executing Cleanup Database Job");
         });

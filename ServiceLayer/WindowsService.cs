@@ -37,15 +37,6 @@ namespace Organisation.ServiceLayer
                     .WithIdentity("cleanupDatabaseJob", "cleanupDatabaseGroup")
                     .Build();
 
-                ITrigger cleanupDatabaseStartupTrigger = TriggerBuilder.Create()
-                    .WithIdentity("cleanupDatabaseStartupTrigger", "cleanupDatabaseGroup")
-                    .StartAt(DateBuilder.FutureDate(15, IntervalUnit.Second))
-                    .WithSimpleSchedule(x => x
-                        .WithIntervalInMinutes(1))
-                    .Build();
-
-                sched.ScheduleJob(cleanupDatabaseJob, cleanupDatabaseStartupTrigger);
-
                 ITrigger cleanupDatabaseTrigger = TriggerBuilder.Create()
                     .WithIdentity("cleanupDatabaseTrigger", "cleanupDatabaseGroup")
                     .StartAt(DateBuilder.FutureDate(15, IntervalUnit.Second))
@@ -54,7 +45,7 @@ namespace Organisation.ServiceLayer
                         .RepeatForever())
                     .Build();
 
-                sched.ScheduleJob(cleanupDatabaseJob, cleanupDatabaseTrigger);
+                sched.ScheduleJob(cleanupDatabaseJob, cleanupDatabaseTrigger).GetAwaiter().GetResult();
             }
 
             // CleanupJob

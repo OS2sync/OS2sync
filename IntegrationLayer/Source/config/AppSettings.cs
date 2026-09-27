@@ -10,6 +10,7 @@ namespace Organisation.IntegrationLayer
         public SchedulerSettings SchedulerSettings { get; set; } = new SchedulerSettings();
         public SslSettings SslSettings { get; set; } = new SslSettings();
         public ReadSettings ReadSettings { get; set; } = new ReadSettings();
+        public EmailSettings EmailSettings { get; set; } = new EmailSettings();
 
         public string Cvr { get; set; }
         public string ApiKey { get; set; }

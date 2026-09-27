@@ -125,11 +125,11 @@ namespace Organisation.ServiceLayer
             {
                 log.Info("Starting user cleanup for " + cvr);
 
-                log.Info("Got payload with " + existingUsers.Length + " existing users from source system");
+                log.Info(cvr + " : Got payload with " + existingUsers.Length + " existing users from source system");
 
                 var result = userService.List();
 
-                log.Info("Found " + result.Count + " users in FK Organisation");
+                log.Info(cvr + " : Found " + result.Count + " users in FK Organisation");
 
                 int count = 0;
                 foreach (string uuidInFk in result)
@@ -155,7 +155,7 @@ namespace Organisation.ServiceLayer
                     }
                 }
 
-                log.Info("Found " + count + " users in FK Organisation that needed to be deleted");
+                log.Info(cvr+ " : Found " + count + " users in FK Organisation that needed to be deleted");
                 count = 0;
 
                 List<string> usersNotInFK = new List<string>();
@@ -168,7 +168,7 @@ namespace Organisation.ServiceLayer
                     }
                 }
 
-                log.Info("Found " + count + " users in source system that does not exist in FK Organisation");
+                log.Info(cvr + " : Found " + count + " users in source system that does not exist in FK Organisation");
 
                 log.Info("Completed user cleanup for " + cvr);
 

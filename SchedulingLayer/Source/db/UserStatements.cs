@@ -128,6 +128,22 @@ namespace Organisation.SchedulingLayer
             }
         }
 
+        public static string CleanupCount
+        {
+            get
+            {
+                switch (database)
+                {
+                    case DatabaseType.MSSQL:
+                        return COUNT_CLEANUP_MSSQL;
+                    case DatabaseType.MYSQL:
+                        return COUNT_CLEANUP_MYSQL;
+                    default:
+                        throw new System.Exception("Unknown database type: " + database);
+                }
+            }
+        }
+
         private const string INSERT_PREFIX = @"
             INSERT INTO queue_users (
                 uuid,
@@ -229,6 +245,14 @@ namespace Organisation.SchedulingLayer
 
         private const string CLEANUP_MSSQL = @"
             DELETE FROM success_users WHERE timestamp <= GETDATE() - 7;
+        ";
+
+        private const string COUNT_CLEANUP_MYSQL = @"
+            SELECT COUNT(*) FROM success_users WHERE timestamp <= CURRENT_DATE() - INTERVAL 1 WEEK;
+        ";
+
+        private const string COUNT_CLEANUP_MSSQL = @"
+            SELECT COUNT(*) FROM success_users WHERE timestamp <= GETDATE() - 7;
         ";
 
         private const string LOWER_PRIORITY = @"UPDATE queue_users SET priority = 20 WHERE id = @id";

@@ -305,5 +305,19 @@ namespace Organisation.SchedulingLayer
                 }
             }
         }
+
+        public long CleanupCount()
+        {
+            using (DbConnection connection = DaoUtil.GetConnection())
+            {
+                connection.Open();
+
+                using (DbCommand command = DaoUtil.GetCommand(UserStatements.CleanupCount, connection))
+                {
+                    object? result = command.ExecuteScalar();
+                    return Convert.ToInt64(result);
+                }
+            }
+        }
     }
 }

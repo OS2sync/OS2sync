@@ -193,6 +193,23 @@ namespace Organisation.SchedulingLayer
             }
         }
 
+
+        public static string CleanupCount
+        {
+            get
+            {
+                switch (database)
+                {
+                    case DatabaseType.MSSQL:
+                        return COUNT_CLEANUP_MSSQL;
+                    case DatabaseType.MYSQL:
+                        return COUNT_CLEANUP_MYSQL;
+                    default:
+                        throw new System.Exception("Unknown database type: " + database);
+                }
+            }
+        }
+
         private const string INSERT_PREFIX = @"
             INSERT INTO queue_orgunits (
                 uuid,
@@ -358,5 +375,12 @@ namespace Organisation.SchedulingLayer
             DELETE FROM success_orgunits WHERE timestamp <= GETDATE() - 7;
         ";
 
+        private const string COUNT_CLEANUP_MYSQL = @"
+            SELECT COUNT(*) FROM success_orgunits WHERE timestamp <= CURRENT_DATE() - INTERVAL 1 WEEK;
+        ";
+
+        private const string COUNT_CLEANUP_MSSQL = @"
+            SELECT COUNT(*) FROM success_orgunits WHERE timestamp <= GETDATE() - 7;
+        ";
     }
 }
