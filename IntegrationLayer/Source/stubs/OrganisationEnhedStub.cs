@@ -664,6 +664,12 @@ namespace Organisation.IntegrationLayer
                         log.Warn("Deactive failed on OrgUnit " + uuid + " as Organisation returned status 49. The most likely cause is that the object has been Passiveret");
                         return;
                     }
+                    else if (statusCode == 40)
+                    {
+                        log.Warn("Deactivate failed on OrgUnit " + uuid + " with errorCode 40 - attempting Passiver instead");
+                        Passiver(uuid);
+                        return;
+                    }
 
                     string message = StubUtil.ConstructSoapErrorMessage(statusCode, "Ret", OrganisationEnhedStubHelper.SERVICE, response.RetOutput.StandardRetur.FejlbeskedTekst);
                     log.Error(message);

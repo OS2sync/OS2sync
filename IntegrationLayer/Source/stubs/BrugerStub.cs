@@ -165,6 +165,12 @@ namespace Organisation.IntegrationLayer
                         log.Warn("Deactive failed on Bruger " + uuid + " as Organisation returned status 49. The most likely cause is that the object has been Passiveret");
                         return;
                     }
+                    else if (statusCode == 40)
+                    {
+                        log.Warn("Deactivate failed on Bruger " + uuid + " with errorCode 40 - attempting Passiver instead");
+                        Passiver(uuid);
+                        return;
+                    }
 
                     string message = StubUtil.ConstructSoapErrorMessage(statusCode, "Ret", BrugerStubHelper.SERVICE, response.RetOutput.StandardRetur.FejlbeskedTekst);
                     log.Error(message);

@@ -1,8 +1,9 @@
-﻿using Quartz;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Hosting;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Hosting;
+using Quartz;
 using System.IO;
 using System.Net;
+using System.Threading.Tasks;
 
 namespace Organisation.ServiceLayer
 {
@@ -26,36 +27,41 @@ namespace Organisation.ServiceLayer
                     SchedulingLayer.SyncJobRunner.InitAsync();
                 }
 
-                BuildWebHost().Run();
+                BuildHost().Run();
             }
 
             return Task.CompletedTask;
         }
 
-        private static IWebHost BuildWebHost()
+        private static IHost BuildHost()
         {
-            if (IntegrationLayer.OrganisationRegistryProperties.AppSettings.SslSettings.Enabled)
-            {
-                return new WebHostBuilder()
-                    .UseKestrel(options =>
-                    {
-                        options.Listen(IPAddress.Any, 5000, listenOptions =>
-                        {
-                            listenOptions.UseHttps(IntegrationLayer.OrganisationRegistryProperties.AppSettings.SslSettings.KeystorePath, IntegrationLayer.OrganisationRegistryProperties.AppSettings.SslSettings.KeystorePassword);
-                        });
-                    })
-                    .UseContentRoot(Directory.GetCurrentDirectory())
-                    .UseIISIntegration()
-                    .UseStartup<Startup>()
-                    .Build();
-            }
+            var sslSettings = IntegrationLayer.OrganisationRegistryProperties.AppSettings.SslSettings;
 
-            return new WebHostBuilder()
-                .UseKestrel()
+            return new HostBuilder()
                 .UseContentRoot(Directory.GetCurrentDirectory())
-                .UseIISIntegration()
-                .UseUrls("http://*:5000")
-                .UseStartup<Startup>()
+                .ConfigureWebHost(webBuilder =>
+                {
+                    if (sslSettings.Enabled)
+                    {
+                        webBuilder.UseKestrel(options =>
+                        {
+                            options.Listen(IPAddress.Any, 5000, listenOptions =>
+                            {
+                                listenOptions.UseHttps(sslSettings.KeystorePath, sslSettings.KeystorePassword);
+                            });
+                        });
+                    }
+                    else
+                    {
+                        webBuilder
+                            .UseKestrel()
+                            .UseUrls("http://*:5000");
+                    }
+
+                    webBuilder
+                        .UseIISIntegration()
+                        .UseStartup<Startup>();
+                })
                 .Build();
         }
     }

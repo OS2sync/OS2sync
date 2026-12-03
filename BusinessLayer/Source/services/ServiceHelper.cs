@@ -186,7 +186,7 @@ namespace Organisation.BusinessLayer
                 // some very broken existing data can have a null set
                 if (existingRoleRegistration.RelationListe.TilknyttedeEnheder == null)
                 {
-                    existingRoleRegistration.RelationListe.TilknyttedeBrugere = new BrugerFlerRelationType[0];
+                    existingRoleRegistration.RelationListe.TilknyttedeEnheder = new OrganisationEnhedFlerRelationType[0];
                 }
 
                 if (existingRoleRegistration.RelationListe.TilknyttedeEnheder.Length != 1)

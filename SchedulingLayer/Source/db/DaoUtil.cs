@@ -1,6 +1,6 @@
 ﻿using Organisation.IntegrationLayer;
 using System.Data.Common;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using MySqlConnector;
 
 namespace Organisation.SchedulingLayer
